@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  # ----------------------------------------------------------------
+  # NeMo Framework Megatron Backend Container
+  # Used for FP8 calibration, TensorRT-LLM export, multi-GPU ops
+  # ----------------------------------------------------------------
+  nemo:
+    image: nvcr.io/nvidia/nemo:25.01
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    shm_size: "16g"
+    volumes:
+      - .:/workspace/ecostral
+      - /home/nvidia/nemo_cache:/root/.cache
+      - /home/nvidia/models:/workspace/models
+    environment:
+      - PYTHONPATH=/workspace/ecostral
+    working_dir: /workspace/ecostral
+    command: tail -f /dev/null   # Keep alive; use docker exec for commands
+
+  # ----------------------------------------------------------------
+  # Ecostral FastAPI Server
+  # ----------------------------------------------------------------
+  api:
+    image: python:3.12-slim
+    working_dir: /workspace/ecostral
+    volumes:
+      - .:/workspace/ecostral
+      - /home/nvidia/.venv:/venv
+    environment:
+      - PYTHONPATH=/workspace/ecostral
+    command: /venv/bin/uvicorn ecostral.api.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    depends_on: []
+    # Note: On brev, GPU access from non-NeMo containers requires --gpus flag
+    # For GPU access, use: docker run --gpus all ...

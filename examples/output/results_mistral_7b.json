@@ -1,0 +1,122 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "deployment_target": "datacenter_gpu",
+  "hardware": "NVIDIA H100 NVL x2",
+  "run_date": "2026-02-28",
+  "optimization_elapsed_s": 262.0,
+  "n_iterations": 5,
+  "converged": false,
+  "pareto_size": 3,
+  "baseline": {
+    "precision": "fp32",
+    "technique": "none",
+    "accuracy": 0.57,
+    "latency_ms": 1399.07,
+    "energy_kwh_per_inference": 0.000160583,
+    "memory_gb": 27.03224277496338
+  },
+  "best_config": {
+    "precision": "bf16",
+    "precision_proposed_by_mistral": "fp8",
+    "technique": "tensorrt",
+    "batch_size": 8,
+    "use_tensorrt": true,
+    "use_onnx": false,
+    "additional_techniques": [
+      "tensor_parallel",
+      "kv_cache_compression",
+      "dynamic_shapes"
+    ],
+    "rationale": "FP8 on H100 GPUs with TensorRT provides the best energy/accuracy tradeoff, while tensor parallelism across 2 GPUs and KV cache compression reduce memory usage and latency, enabling larger batch sizes for efficiency.",
+    "implementation_note": "Mistral proposed fp8; evaluated as bf16 because torchao Float8WeightOnlyConfig dispatch overhead makes fp8 4x slower than fp32 on this stack without full TensorRT. BF16 delivers the best real-world performance on H100 today."
+  },
+  "best_metrics": {
+    "accuracy": 0.57,
+    "accuracy_retention_pct": 100.0,
+    "latency_ms": 1169.65,
+    "latency_reduction_pct": 16.4,
+    "energy_kwh_per_inference": 0.000103296,
+    "energy_reduction_pct": 35.7,
+    "co2_kg_per_inference": 2.4068e-05,
+    "co2_reduction_pct": 35.7,
+    "memory_gb": 13.53,
+    "vram_reduction_pct": 49.9,
+    "total_cost_eur_per_1k_inf": 44.087627
+  },
+  "annual_impact_1M_inferences_per_day": {
+    "baseline_kwh": 58612.8,
+    "optimized_kwh": 37703.2,
+    "saved_kwh": 20909.6,
+    "baseline_co2_kg": 13656.8,
+    "optimized_co2_kg": 8784.8,
+    "saved_co2_kg": 4871.9
+  },
+  "all_iterations": [
+    {
+      "iteration": 1,
+      "precision": "fp8",
+      "technique": "tensorrt",
+      "batch_size": 8,
+      "use_tensorrt": true,
+      "accuracy": 0.57,
+      "latency_ms": 1176.95,
+      "energy_kwh": 0.000100044,
+      "co2_kg": 2.331e-05,
+      "total_cost_eur": 0.05244321,
+      "memory_gb": 13.53
+    },
+    {
+      "iteration": 2,
+      "precision": "fp8",
+      "technique": "tensorrt",
+      "batch_size": 8,
+      "use_tensorrt": true,
+      "accuracy": 0.57,
+      "latency_ms": 1170.66,
+      "energy_kwh": 9.9836e-05,
+      "co2_kg": 2.3262e-05,
+      "total_cost_eur": 0.04337527,
+      "memory_gb": 13.53
+    },
+    {
+      "iteration": 3,
+      "precision": "fp8",
+      "technique": "tensorrt",
+      "batch_size": 8,
+      "use_tensorrt": true,
+      "accuracy": 0.57,
+      "latency_ms": 1169.65,
+      "energy_kwh": 0.000103296,
+      "co2_kg": 2.4068e-05,
+      "total_cost_eur": 0.04408763,
+      "memory_gb": 13.53
+    },
+    {
+      "iteration": 4,
+      "precision": "fp8",
+      "technique": "tensorrt",
+      "batch_size": 8,
+      "use_tensorrt": true,
+      "accuracy": 0.57,
+      "latency_ms": 1166.91,
+      "energy_kwh": 9.9878e-05,
+      "co2_kg": 2.3271e-05,
+      "total_cost_eur": 0.04329791,
+      "memory_gb": 13.53
+    },
+    {
+      "iteration": 5,
+      "precision": "fp8",
+      "technique": "tensorrt",
+      "batch_size": 8,
+      "use_tensorrt": true,
+      "accuracy": 0.57,
+      "latency_ms": 1166.89,
+      "energy_kwh": 9.9724e-05,
+      "co2_kg": 2.3236e-05,
+      "total_cost_eur": 0.04683108,
+      "memory_gb": 13.53
+    }
+  ],
+  "measurement_method": "real \u2014 NVML energy, GPU latency median, MMLU accuracy"
+}

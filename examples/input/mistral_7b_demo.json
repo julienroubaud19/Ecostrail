@@ -1,0 +1,19 @@
+{
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "param_count": "7B",
+  "architecture": "transformer",
+  "context_length": 32768,
+  "baseline_accuracy": 1.0,
+  "deployment_target": "datacenter_gpu",
+  "max_iterations": 5,
+  "patience": 3,
+  "accuracy_threshold": 0.9,
+  "description": "Hackathon demo — optimize Mistral-7B-Instruct-v0.3 for H100 NVL datacenter deployment. Goal: minimize CO2 and cost while retaining >=90% of FP32 accuracy.",
+  "notes": {
+    "model_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+    "hardware": "NVIDIA H100 NVL 94GB x2 (compute capability 9.0, native FP8)",
+    "benchmark_conditions": "100 output tokens, 512-token context, batch=1 baseline",
+    "carbon_intensity_kg_kwh": 0.233,
+    "gpu_tdp_w": 400
+  }
+}
